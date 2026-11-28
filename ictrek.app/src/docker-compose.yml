@@ -51,7 +51,7 @@ x-vsub-gpu: &vsub-gpu
 services:
   v-sub-amd:
     <<: *vsub
-    profiles: [amd]
+    profiles: [amd-cpu]
     image: ${VSUB_AMD_IMAGE}
   v-sub-amd-cuda:
     <<: *vsub-gpu
@@ -59,7 +59,7 @@ services:
     image: ${VSUB_AMD_CUDA_IMAGE}
   v-sub-arm:
     <<: *vsub
-    profiles: [arm]
+    profiles: [arm-cpu]
     image: ${VSUB_ARM_IMAGE}
   v-sub-arm-cuda:
     <<: *vsub-gpu
@@ -67,11 +67,11 @@ services:
     image: ${VSUB_ARM_CUDA_IMAGE}
   v-sub-l4t:
     <<: *vsub-gpu
-    profiles: [l4t]
+    profiles: [jetson-orin]
     image: ${VSUB_L4T_IMAGE}
   v-sub-thor:
     <<: *vsub-gpu
-    profiles: [thor]
+    profiles: [jetson-thor, dgx-spark]
     image: ${VSUB_THOR_IMAGE}
 networks:
   vos_default: {external: true}

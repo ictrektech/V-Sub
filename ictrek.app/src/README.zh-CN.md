@@ -1,5 +1,7 @@
 # V-Sub __APP_VERSION__
 
+从旧版升级时保留应用存储，选择原后端对应的标准 Profile。`amd` 选 `amd-cpu`，`arm` 选 `arm-cpu`，`l4t` 选 `jetson-orin`。`thor` 按设备选择 `jetson-thor` 或 `dgx-spark`，设备仅报告旧 `thor-spark` 标识时选择 `jetson-thor`。API 升级须显式提交新 `profiles`。回退选择旧包对应的 Profile。推理 API 保持一致。
+
 在 VOS 的「应用管理 → 应用抽屉 → V-Sub」分组中打开「API 文档」。
 
 字幕转写、翻译、校对、配音、烧录与音视频导出。保留 SmartSub 的工作流和原有模型管理，改为 VOS 浏览器入口。

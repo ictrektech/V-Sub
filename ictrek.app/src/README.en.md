@@ -1,5 +1,7 @@
 # V-Sub __APP_VERSION__
 
+When upgrading, keep the app storage and select the canonical Profile for the current backend. Map `amd` to `amd-cpu`, `arm` to `arm-cpu` and `l4t` to `jetson-orin`. Map `thor` to `jetson-thor` or `dgx-spark` according to the device. If it only advertises the legacy `thor-spark` identifier, select `jetson-thor`. Submit the new `profiles` explicitly for API upgrades. Select the matching old Profile when rolling back. Inference API requests stay the same.
+
 In VOS, open **Application Management → App Drawer → V-Sub → API documentation**.
 
 Subtitle transcription, translation, proofreading, dubbing, composition and media export in a VOS browser app, preserving SmartSub's workflows and local engine management.
