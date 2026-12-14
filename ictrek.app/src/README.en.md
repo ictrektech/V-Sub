@@ -25,3 +25,7 @@ Model Hub permission fix: V-Sub mounts only `<MODEL_HUB_SHARED_MODELS_PATH>/expo
 Local ASR/TTS models are refreshed every 30 seconds and discovered privately by V-Scheduler using the current VOS identity. V-Sub no longer sends registration, lease renewal or unregister requests. Missing services or inactive user runtimes are normal empty discovery states.
 
 On VOS with Traefik v3, opening the app root directly in a browser redirects to its VOS page. Embedded pages and API requests use their existing routes.
+
+## Offline startup and storage
+
+Offline startup requires cached images for the selected platform and the original writable storage. The app recreates its temporary runtime directory. Keep the hidden .vos-volume-id file with the data. If the log shows VOS storage not ready, restore the original mount and marker before enabling the app again. Online features still require connectivity. APIs, ports and authentication are unchanged.

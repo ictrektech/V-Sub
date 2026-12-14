@@ -10,10 +10,40 @@ x-vsub-env: &vsub-env
 
 x-vsub: &vsub
   restart: unless-stopped
-  pull_policy: always
+  pull_policy: missing
   environment: *vsub-env
+  entrypoint:
+    - /bin/sh
+    - -ec
+    - |
+      fail() { echo 'VOS storage not ready: check the original data mount' >&2; exit 1; }
+      # Reject read-only mounts and an unmounted /share on the root filesystem.
+      awk '$$5 == "/data" && $$6 ~ /^rw(,|$$)/ && $$4 !~ /^\/share\// {ok=1} END {exit !ok}' /proc/self/mountinfo || fail
+      test -w /data || fail
+      # Keep the witness outside user data. Never initialize a replacement directory.
+      test ! -L /data/.vos-volume-id || fail
+      if test -f /vos-check/id; then
+        test -s /vos-check/id && test -f /data/.vos-volume-id && test "$$(cat /vos-check/id)" = "$$(cat /data/.vos-volume-id)" || fail
+      else
+        if test ! -e /data/.vos-volume-id; then
+          (set -C; cat /proc/sys/kernel/random/uuid > /data/.vos-volume-id) || fail
+        fi
+        test -s /data/.vos-volume-id || fail
+        cp /data/.vos-volume-id /vos-check/new && mv /vos-check/new /vos-check/id || fail
+      fi
+      exec "$$@"
+    - storage-check
+  command: ["tini", "--", "xvfb-run", "-a", "-s", "-screen 0 1280x900x24 -ac", "node", "vos/gateway.mjs"]
   volumes:
-    - ${VOS_APP_STORAGE_PATH}/data:/data
+    - type: bind
+      source: /var/run/vos/apps/com.ictrek.v-sub
+      target: /var/run/vos/apps/com.ictrek.v-sub
+      bind: {create_host_path: true}
+    - type: bind
+      source: ${VOS_APP_STORAGE_PATH}/data
+      target: /data
+      bind: {create_host_path: false}
+    - storage-check:/vos-check
     - ${MODEL_HUB_SHARED_MODELS_PATH:-/data/vos_workspace/model_hub}/export:/modelhub:ro
   extra_hosts: ["host.docker.internal:host-gateway"]
   ports: ["22703:7090"]
@@ -75,3 +105,6 @@ services:
     image: ${VSUB_THOR_IMAGE}
 networks:
   vos_default: {external: true}
+
+volumes:
+  storage-check: {}
