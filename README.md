@@ -525,3 +525,9 @@ VOS 托管执行时，由当前私有绑定的校准信息选择 Whisper 后端�
 ## VOS API 文档
 
 侧栏 API 文档区分 VOS 会话/HTTP、Scheduler 应用身份绑定和独立桌面 MCP/CLI。[中文完整参考](ictrek.app/docs/api-reference.zh.md)、[English reference](ictrek.app/docs/api-reference.en.md)。覆盖原生111项操作输入、任务状态/取消、厂商凭据增量更新和权限，以及资源校准/任务优先级。V-Sub 没有个人访问 Key CRUD 接口，外部推理使用 V-Scheduler。本轮只更新源码，随下次发版进入安装界面。
+
+### VAI build notifications
+
+GitHub Actions reports completed builds to the VAI Feishu group using repository secrets `FEISHU_APP_ID`, `FEISHU_APP_SECRET` and `VAI_FEISHU_CHAT_ID`. Failures include job and step details when available, plus a link to the run. VOS store publication is reported separately by vos-publisher.
+
+For image builds, sync `.github/vai_notify.py` with the source and install Python 3. The build host uses `~/.feishu.json` and resolves the unique VAI group unless `VAI_FEISHU_CHAT_ID` is set. Notification failures preserve the build exit code. Covered scripts: `docker/build_image.sh`.
